@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/x-icon" href="https://i.ibb.co/8DkLVX64/hachicount1.png">
+  <title>click a hachi!</title>
+
+<style>
+body {
+ background-image: url("picmix.gif");
+  background-color: rgba(255, 255, 255, 0.7);
+  background-blend-mode: lighten;
+  margin: 0; 
+  height: 100%; 
+  overflow: hidden}
+  .lightbox {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 19px #999;
+  
+}
+html {
+  font-family: Arial, sans-serif;
+}
+
+.toolbarLB {
+  text-align: right;
+  padding: 3px;
+  background-color: blue;
+  
+}
+.closeLB {
+  color: white;
+  cursor: pointer;
+  border: 1px white solid;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.lightbox .iframeContainer {
+  vertical-align: middle;
+  type = "draggable";
+  background: #CCC;
+  padding: 2px;
+  border: outset;
+
+}
+.lightbox.closed {
+  display: none;
+}
+
+
+}
+
+.container{width:100%;height:100%;}                            
+.titlecard {                            
+position: relative;                            
+top: 50%;                            
+left: 50%;                            
+transform: translate(-50%, -10%);                            
+width:50%;                                                      
+}
+.button {
+  padding: none;
+  position: relative;
+  left: 720px;
+  bottom: 600px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  outline: none;
+  color: black;
+  background-color: #e0e0e0;
+  border: outset;
+  box-shadow: 0 9px #999;
+}
+
+
+.button:active {
+  background-color: #575757;
+  box-shadow: 0 5px #666;
+  transform: translateY(4px);
+  background-color: #e0e0e0;
+  border: outset;
+  position: relative;
+.p1 {
+  font-family: Arial Black, Helvetica, sans-serif;
+}
+.img1 {
+  display:none;
+}
+.img1.visible {
+  position: relative;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  justify-content: left;
+}
+</style>
+</head>
+<body>
+<script type="text/javascript">
+
+function myFunction() {
+  document.getElementById("clicks").style.font = "italic bold 20px arial,serif";
+}
+
+    let clicks = 0;
+    function hello() {
+        clicks += 1;
+        document.getElementById("clicks").innerHTML = clicks;
+        if (clicks%8==0) {
+		document.querySelector(".lightbox").classList.remove("closed");
+	}
+        if (clicks==100) {
+		alert ('i love you');
+	}
+var n = localStorage.getItem('clicks');
+
+if (n === null) {
+    n = 0;
+}
+
+n++;
+
+localStorage.setItem("clicks", n);
+
+document.getElementById('counter').innerHTML = n;
+document.getElementById('clicky').innerHTML = (clicks/8);
+
+function reset_counter() {
+    localStorage.removeItem('clicks');
+}
+
+document.getElementById('reset').addEventListener('click', reset_counter);
+    };
+</script>
+<script>
+const images = document.querySelectorAll(".censored");
+  image.addEventListener("click", uncensor);
+}
+function uncensor(event){
+  const { uncensored } = event.target.dataset;
+  event.target.setAttribute("src", uncensored);
+}
+</script>
+<script>
+  let audioPlayer = document.getElementById('audioPlayer');
+  function play(){
+    audioPlayer.load();
+    audioPlayer.play();
+  }
+</script>
+<script>
+lightBoxClose = function() {
+  document.querySelector(".lightbox").classList.add("closed");
+  document.querySelector(".img").classList.add("visible");
+}
+clickTimes = function () {
+  document.querySelector(".lightbox").classList.remove("closed");
+}
+iloveyou = function () {
+	alert ('i love you');
+}
+</script>
+
+<div class="container">                            
+ <img src="SweetBabyHachiware3.png" style=" justify-element:center;" class="titlecard">      
+</div>
+<img src="numbers.gif" style="position: relative; float:right; bottom: 450px;right:100px">              
+<audio id="sound1" src="open.wav" preload="auto"></audio>
+  <button class="button" onclick="hello();document.getElementById('sound1').play();">hachi 八 </button>   
+<button class = "button"  style = "position:relative; left:630px;bottom:100px;" id="reset">reset</button>
+<p class="p1" style= "position: relative;  justify-element:center;left:690px;bottom:780px;font-size:40px;">clicks: <a id="clicks">0</a></p>   
+<div style = "position: relative; justify-element:center; left:715px;bottom:890px;font-size:16px;">total clicks:<a id="counter"></a></div>  
+ <img class="censored" onclick="uncensor(event)" style="position: relative; float: left; bottom:450px;width: 200px;height:200px;"
+    src="gif1.jpg"
+    data-uncensored="gif2.gif"
+  />
+  <img
+    class="censored" onclick="uncensor(event)" style="position: relative; float: left; bottom:450px;width: 200px;height:200px;"
+    src="gif3.jpg"
+    data-uncensored="gif4.gif"
+  />
+  <img
+    class="censored" style="position: relative; float: left; bottom:450px;width: 200px;height:200px;"
+    src="gif5.jpg"
+    data-uncensored="gif6.jpg"
+  />  
+<div class="lightbox">
+  <div class="iframeContainer">
+    <div class="toolbarLB">
+      <span class="closeLB" onclick="lightBoxClose()">✖</span>
+     
+    </div>
+     <p style ="margin:auto; font-size: 20px;text-align:center;"><a id="clicky"> </a> hachi made!</p>
+    <iframe src="hachicount1.png" width="520" height="500" style="border:none;overflow:" scrolling="no" frameborder="0"
+    allowTransparency="true"></iframe>
+  <div style = "text-align:center;">
+<audio id="sound1" src="close.wav" preload="auto"></audio>
+  <button style="left: 720px;
+  bottom: 600px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  outline: none;
+  color: blue;
+  background-color: #e0e0e0;
+  border: outset;
+  box-shadow: 0 9px #999;" onclick="lightBoxClose();document.getElementById('sound1').play();" > close </button>
+      <button style="left: 720px;
+  bottom: 600px;
+  font-size: 24px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  outline: none;
+  color: blue;
+  background-color: #e0e0e0;
+  border: outset;
+  box-shadow: 0 9px #999;" onclick="lightBoxClose()"> close </button>
+		
+    </div>      
+    </div>
+  </div>
+</div>  
+</body>
+</html>
